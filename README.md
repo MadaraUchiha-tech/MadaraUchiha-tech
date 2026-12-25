@@ -48,15 +48,11 @@ The field is a complex Ginzburg–Landau equation, solved in a fragment shader o
 
 FastAPI, SQLAlchemy and PostgreSQL behind a React front end. The app is small on purpose. The work is in the pipeline, where each stage has to pass before the next one starts:
 
-```mermaid
-flowchart LR
-    A[Lint and API tests] --> E
-    B[Frontend build] --> E
-    C[Terraform and Helm checks] --> E
-    D[Secret scan] --> E
-    E[Build and scan images] --> F[Deploy to a test cluster]
-    F --> G[Commit new version]
-    G --> H[Argo CD rolls it out]
+```text
+lint + API tests ────────┐
+frontend build ──────────┤
+Terraform + Helm checks ─┼─▶ build + scan images ─▶ test deploy ─▶ version in Git ─▶ Argo CD
+secret scan ─────────────┘
 ```
 
 A fixable high or critical vulnerability in an image stops the release. [See a full run](https://github.com/MadaraUchiha-tech/devsecops-python/actions/runs/38923171625).
