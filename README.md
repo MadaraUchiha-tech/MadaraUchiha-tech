@@ -1,6 +1,25 @@
 # Navjeet Singh
 
-I build backends in Python and protocols in C. Three projects and two open-source bugs, each with something you can check yourself.
+I build backends in Python and protocols in C. Four projects and two open-source bugs, each with something you can check yourself.
+
+## [doublebook](https://github.com/MadaraUchiha-tech/doublebook): finds race conditions in apps that use PostgreSQL
+
+My clinic booking app passed all 21 of its tests and still let two patients book the same doctor at the same time. So I wrote a tool that finds that kind of bug. It sits between an app and PostgreSQL, holds every statement, and tries the orders two requests can run in until one goes wrong:
+
+```text
+     Asha                                    Bilal
+  1  SELECT uses_left FROM coupons ...
+  2                                          SELECT uses_left FROM coupons ...
+  3                                          INSERT INTO claims ...
+  4                                          UPDATE coupons SET uses_left = 0 ...
+  5                                          COMMIT
+  6  INSERT INTO claims ...
+  7  UPDATE coupons SET uses_left = 0 ...
+  8  COMMIT
+     200                                     200        one coupon, used twice
+```
+
+The app doesn't change, and it can be written in any language, because all the tool reads is PostgreSQL's wire protocol. [How it works, and what I got wrong first](https://github.com/MadaraUchiha-tech/doublebook/blob/main/docs/design.md).
 
 ## [bhttp](https://github.com/MadaraUchiha-tech/bhttp): HTTP as a binary protocol
 
@@ -46,7 +65,9 @@ The field is a complex Ginzburg–Landau equation, solved in a fragment shader o
 
 ## [CareSlot](https://github.com/MadaraUchiha-tech/devsecops-python): a clinic booking app and its whole path to production
 
-FastAPI, SQLAlchemy and PostgreSQL behind a React front end. The app is small on purpose. The work is in the pipeline, where each stage has to pass before the next one starts:
+FastAPI, SQLAlchemy and PostgreSQL behind a React front end. doublebook found a double booking in it on the 5th order it tried. [The fix](https://github.com/MadaraUchiha-tech/devsecops-python/commit/ad24f79) locks the doctor's row, and a test now sends 20 bookings at once and expects one to win.
+
+Each stage of its pipeline has to pass before the next one starts:
 
 ```text
 lint + API tests ────────┐
@@ -55,7 +76,7 @@ Terraform + Helm checks ─┼─▶ build + scan images ─▶ test deploy ─�
 secret scan ─────────────┘
 ```
 
-A fixable high or critical vulnerability in an image stops the release. [See a full run](https://github.com/MadaraUchiha-tech/devsecops-python/actions/runs/38923171625).
+A fixable high or critical vulnerability in an image stops the release. [See a full run](https://github.com/MadaraUchiha-tech/devsecops-python/actions/runs/51780689162).
 
 ## Open source
 
