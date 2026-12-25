@@ -19,7 +19,7 @@ I build backends in Python and experiments in the browser.
 </tr>
 <tr>
 <td width="80" align="center"><img src="assets/poora-hua.svg" width="52" alt=""></td>
-<td><b><a href="https://github.com/MadaraUchiha-tech/poora-hua">Poora Hua?</a></b> · <a href="https://poora-hua.vercel.app">try it</a><br>Helps people appeal government complaints that were closed but never fixed.</td>
+<td><b><a href="https://github.com/MadaraUchiha-tech/poora-hua">Poora Hua?</a></b> · <a href="https://poora-hua.vercel.app">try it</a><br>Helps people appeal government complaints that were closed but never fixed. Hackathon prototype, code by <a href="https://github.com/aastik-gg">Aastik Nayyar</a>.</td>
 </tr>
 </table>
 
