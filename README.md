@@ -1,37 +1,34 @@
 # Navjeet Singh
 
-I build backends, mostly in Python and TypeScript, and I like the bugs that only show up when two things happen at once. Five projects and two open-source bugs, each with something you can check yourself.
+I build products from the database to the last button, mostly in Python and TypeScript. Six projects and two open-source bugs, each with something you can check yourself.
 
-## [Twokey](https://github.com/MadaraUchiha-tech/twokey): an approval gateway for AI agents
+## [Clawback](https://github.com/MadaraUchiha-tech/clawback): finds what suppliers overcharge, and gets the money back
 
-<a href="https://twokey-gateway.vercel.app"><img src="https://raw.githubusercontent.com/MadaraUchiha-tech/twokey/main/docs/calls.png" alt="An AI agent asked to refund 420. One person has approved it, and it waits for a second one." width="100%"></a>
+<a href="https://useclawback.vercel.app"><img src="https://raw.githubusercontent.com/MadaraUchiha-tech/clawback/main/docs/images/invoice.webp" alt="A photographed supplier invoice with four overcharged lines marked in pink, and the claim for £16.15 next to it" width="100%"></a>
 
-An agent that can issue refunds can also issue the wrong ones. Twokey sits between the agent and its tools: safe calls go through, forbidden ones stop, and risky ones wait until a person approves exactly what will be sent.
+A restaurant photographs an invoice when the delivery arrives. Clawback reads every line and compares it with the agreed prices and with what was in the van. Then it writes the claim, gives the supplier a page to answer on, and keeps track until the credit note is there.
 
-- **A call is sent at most once**, even if two people press Approve while the agent asks again.
-- **A tool that changes its description is blocked** until someone trusts the new version, because agents do what descriptions say.
-- **Tested for races with doublebook**, the next project on this page. Take out one lock, and it finds an order in which a refund is denied and paid anyway.
+- **It only accuses when the numbers prove it.** On 50 generated invoices it had never seen, blurred and tilted like bad phone photos, it read 430 of 433 lines right. No invoice that it accepted by itself had a mistake, and it asks about the rest.
+- **Every cent is claimed at most once**, even if a line is overpriced, short and added up wrong at the same time. Each test run checks this on 2,000 random lines.
+- **Photos stay on the server.** The reading is done by an open-source model and arithmetic, without an AI company.
 
-TypeScript, React, PostgreSQL and the Model Context Protocol. **[Try the live demo](https://twokey-gateway.vercel.app)**, no account needed.
+Python, FastAPI, PostgreSQL, React and TypeScript. **[Try the live demo](https://useclawback.vercel.app)**, no account needed.
 
-## [doublebook](https://github.com/MadaraUchiha-tech/doublebook): finds race conditions in apps that use PostgreSQL
+## [Quanta](https://github.com/MadaraUchiha-tech/quanta): physics that evolves its own laws
 
-My clinic booking app passed all 21 of its tests and still let two patients book the same doctor at the same time. So I wrote a tool that finds that kind of bug. It sits between an app and PostgreSQL, holds every statement, and tries the orders two requests can run in until one goes wrong:
+<a href="https://quanta-universe.vercel.app/play/"><img src="https://raw.githubusercontent.com/MadaraUchiha-tech/quanta/main/site/assets/quanta.gif" alt="Quanta running: spiral waves of colour with small glowing creatures moving through them" width="100%"></a>
 
-```text
-     Asha                                    Bilal
-  1  SELECT uses_left FROM coupons ...
-  2                                          SELECT uses_left FROM coupons ...
-  3                                          INSERT INTO claims ...
-  4                                          UPDATE coupons SET uses_left = 0 ...
-  5                                          COMMIT
-  6  INSERT INTO claims ...
-  7  UPDATE coupons SET uses_left = 0 ...
-  8  COMMIT
-     200                                     200        one coupon, used twice
+The field is a complex Ginzburg–Landau equation, solved in a fragment shader on your graphics card:
+
+```math
+\partial_t \psi = r\psi + D(1 + i\alpha)\nabla^2_\tau \psi - (1 + i\beta)|\psi|^2\psi + \lambda G(\psi)
 ```
 
-The app doesn't change, and it can be written in any language, because all the tool reads is PostgreSQL's wire protocol. [How it works, and what I got wrong first](https://github.com/MadaraUchiha-tech/doublebook/blob/main/docs/design.md).
+- **The laws evolve.** Thirteen constants define the physics. Every 2,400 steps the simulation scores them and mutates the best set it has found.
+- **The creatures learn by breeding.** Each one is steered by its own neural network (12 inputs, 8 hidden, 5 outputs), and its young inherit mutated weights.
+- **Nothing to install.** Plain JavaScript and WebGL2, with no dependencies and no build step.
+
+**[Run it in your browser](https://quanta-universe.vercel.app/play/)**
 
 ## [bhttp](https://github.com/MadaraUchiha-tech/bhttp): HTTP as a binary protocol
 
@@ -59,25 +56,9 @@ $ make test
 42/42 passed
 ```
 
-## [Quanta](https://github.com/MadaraUchiha-tech/quanta): physics that evolves its own laws
-
-<a href="https://quanta-universe.vercel.app/play/"><img src="https://raw.githubusercontent.com/MadaraUchiha-tech/quanta/main/site/assets/quanta.gif" alt="Quanta running: spiral waves of colour with small glowing creatures moving through them" width="100%"></a>
-
-The field is a complex Ginzburg–Landau equation, solved in a fragment shader on your graphics card:
-
-```math
-\partial_t \psi = r\psi + D(1 + i\alpha)\nabla^2_\tau \psi - (1 + i\beta)|\psi|^2\psi + \lambda G(\psi)
-```
-
-- **The laws evolve.** Thirteen constants define the physics. Every 2,400 steps the simulation scores them and mutates the best set it has found.
-- **The creatures learn by breeding.** Each one is steered by its own neural network (12 inputs, 8 hidden, 5 outputs), and its young inherit mutated weights.
-- **Nothing to install.** Plain JavaScript and WebGL2, with no dependencies and no build step.
-
-**[Run it in your browser](https://quanta-universe.vercel.app/play/)**
-
 ## [CareSlot](https://github.com/MadaraUchiha-tech/devsecops-python): a clinic booking app and its whole path to production
 
-FastAPI, SQLAlchemy and PostgreSQL behind a React front end. doublebook found a double booking in it on the 5th order it tried. [The fix](https://github.com/MadaraUchiha-tech/devsecops-python/commit/ad24f79) locks the doctor's row, and a test now sends 20 bookings at once and expects one to win.
+FastAPI, SQLAlchemy and PostgreSQL behind a React front end. It passed all 21 of its tests and still let two patients book the same doctor at the same time. [The fix](https://github.com/MadaraUchiha-tech/devsecops-python/commit/ad24f79) locks the doctor's row, and a test now sends 20 bookings at once and expects one to win.
 
 Each stage of its pipeline has to pass before the next one starts:
 
@@ -89,6 +70,12 @@ secret scan ─────────────┘
 ```
 
 A fixable high or critical vulnerability in an image stops the release. [See a full run](https://github.com/MadaraUchiha-tech/devsecops-python/actions/runs/51780689162).
+
+## Two smaller tools
+
+**[Twokey](https://github.com/MadaraUchiha-tech/twokey)** makes an AI agent ask before it does something risky, such as paying a refund. A person approves exactly what will be sent. [Live demo](https://twokey-gateway.vercel.app).
+
+**[doublebook](https://github.com/MadaraUchiha-tech/doublebook)** finds bugs that only show up when two people use an app at the same moment. It found the one in CareSlot on the 5th order of events it tried.
 
 ## Open source
 
