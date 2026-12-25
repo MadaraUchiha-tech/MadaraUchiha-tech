@@ -1,6 +1,18 @@
 # Navjeet Singh
 
-I build backends in Python and protocols in C. Four projects and two open-source bugs, each with something you can check yourself.
+I build backends, mostly in Python and TypeScript, and I like the bugs that only show up when two things happen at once. Five projects and two open-source bugs, each with something you can check yourself.
+
+## [Twokey](https://github.com/MadaraUchiha-tech/twokey): an approval gateway for AI agents
+
+<a href="https://twokey-gateway.vercel.app"><img src="https://raw.githubusercontent.com/MadaraUchiha-tech/twokey/main/docs/calls.png" alt="An AI agent asked to refund 420. One person has approved it, and it waits for a second one." width="100%"></a>
+
+An agent that can issue refunds can also issue the wrong ones. Twokey sits between the agent and its tools: safe calls go through, forbidden ones stop, and risky ones wait until a person approves exactly what will be sent.
+
+- **A call is sent at most once**, even if two people press Approve while the agent asks again.
+- **A tool that changes its description is blocked** until someone trusts the new version, because agents do what descriptions say.
+- **Tested for races with doublebook**, the next project on this page. Take out one lock, and it finds an order in which a refund is denied and paid anyway.
+
+TypeScript, React, PostgreSQL and the Model Context Protocol. **[Try the live demo](https://twokey-gateway.vercel.app)**, no account needed.
 
 ## [doublebook](https://github.com/MadaraUchiha-tech/doublebook): finds race conditions in apps that use PostgreSQL
 
