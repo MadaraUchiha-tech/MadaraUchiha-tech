@@ -1,6 +1,18 @@
 # Navjeet Singh
 
-I build products from the database to the last button, mostly in Python and TypeScript. Six projects and two open-source bugs, each with something you can check yourself.
+I build products from the database to the last button, mostly in Python and TypeScript. Seven projects and two open-source bugs, each with something you can check yourself.
+
+## [Fumetti](https://github.com/MadaraUchiha-tech/fumetti): captions that sit beside the person who is speaking
+
+<a href="https://usefumetti.vercel.app"><img src="https://raw.githubusercontent.com/MadaraUchiha-tech/fumetti/main/docs/pictures/table.webp" alt="Four people in a meeting; a speech balloon beside the man who is talking fills with his words" width="100%"></a>
+
+Somebody who hears badly can follow one person, but not four at a dinner table. Fumetti watches and listens through a laptop and writes each person's words in a speech balloon beside their face. All of it runs in the browser; no sound or picture leaves the computer.
+
+- **I trained the model that finds the speaker**: half a million weights, learned from 67 recorded meetings, that matches moving mouths to the sound.
+- **It would rather say "Someone" than the wrong name.** On five meetings with people it had never seen, 0.3% of 10,061 words got a wrong name, against 14.5% for speaker recognition by voice alone. The price: for 34.7% it says it doesn't know.
+- **The rules of the test were fixed before it was run, once.** The weak results are in the README next to the good ones. Nobody who hears badly has tried it yet.
+
+Python, PyTorch, ONNX, TypeScript and React. **[Try it](https://usefumetti.vercel.app)** in Chrome on a strong laptop; the first start downloads 660 MB.
 
 ## [Clawback](https://github.com/MadaraUchiha-tech/clawback): finds what suppliers overcharge, and gets the money back
 
