@@ -1,107 +1,84 @@
-# Navjeet Singh
+<a href="https://navjeetsingh.vercel.app"><picture>
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="art/name-dark-still.webp">
+<source media="(prefers-reduced-motion: reduce)" srcset="art/name-light-still.webp">
+<source media="(prefers-color-scheme: dark)" srcset="art/name-dark.webp">
+<img src="art/name-light.webp" alt="Navjeet Singh, in green liquid letters that tear apart, glow orange and grow back" width="100%">
+</picture></a>
 
-I build products from the database to the last button, mostly in Python and TypeScript. Seven projects and two open-source bugs, each with something you can check yourself.
+I trained a model, wrote a protocol and evolved a universe. All three are running. **[Come and break them.](https://navjeetsingh.vercel.app)**
 
-## [Fumetti](https://github.com/MadaraUchiha-tech/fumetti): captions that sit beside the person who is speaking
+I build whole products, from the database to the last button, mostly in Python, TypeScript and C. Every banner here was filmed from the real thing on my website, where you can play with it yourself.
 
-<a href="https://usefumetti.vercel.app"><img src="https://raw.githubusercontent.com/MadaraUchiha-tech/fumetti/main/docs/pictures/table.webp" alt="Four people in a meeting; a speech balloon beside the man who is talking fills with his words" width="100%"></a>
+### Fumetti puts words beside faces
 
-Somebody who hears badly can follow one person, but not four at a dinner table. Fumetti watches and listens through a laptop and writes each person's words in a speech balloon beside their face. All of it runs in the browser; no sound or picture leaves the computer.
+<a href="https://navjeetsingh.vercel.app/#fumetti"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="art/fumetti-still.webp">
+<img src="art/fumetti.webp" alt="Who's talking? A meeting as a comic page. Each person's words appear in a balloon beside their face" width="100%">
+</picture></a>
 
-- **I trained the model that finds the speaker**: half a million weights, learned from 67 recorded meetings, that matches moving mouths to the sound.
-- **It would rather say "Someone" than the wrong name.** On five meetings with people it had never seen, 0.3% of 10,061 words got a wrong name, against 14.5% for speaker recognition by voice alone. The price: for 34.7% it says it doesn't know.
-- **The rules of the test were fixed before it was run, once.** The weak results are in the README next to the good ones. Nobody who hears badly has tried it yet.
+For somebody who can follow one voice, but not four at a dinner table. I trained the model that finds the speaker: half a million weights, 67 recorded meetings. On five meetings with people it had never seen, 0.3% of 10,061 words got a wrong name. For 34.7% it said it didn't know. It all runs in a browser tab, and no sound or picture leaves the computer.
 
-Python, PyTorch, ONNX, TypeScript and React. **[Try it](https://usefumetti.vercel.app)** in Chrome on a strong laptop; the first start downloads 660 MB.
+**[Open Fumetti](https://usefumetti.vercel.app)** in Chrome on a strong laptop (the first start downloads 660 MB), or read **[its code](https://github.com/MadaraUchiha-tech/fumetti)**. Python, PyTorch, ONNX, TypeScript, React.
 
-## [Clawback](https://github.com/MadaraUchiha-tech/clawback): finds what suppliers overcharge, and gets the money back
+### bhttp is HTTP in binary, from the spec up
 
-<a href="https://useclawback.vercel.app"><img src="https://raw.githubusercontent.com/MadaraUchiha-tech/clawback/main/docs/images/invoice.webp" alt="A photographed supplier invoice with four overcharged lines marked in pink, and the claim for £16.15 next to it" width="100%"></a>
+<a href="https://navjeetsingh.vercel.app/#bhttp"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="art/bhttp-still.webp">
+<img src="art/bhttp.webp" alt="Change one byte. As single bytes of a request turn, the server's answer goes from 200 to 404, to 405, and to waiting" width="100%">
+</picture></a>
 
-A restaurant photographs an invoice when the delivery arrives. Clawback reads every line and compares it with the agreed prices and with what was in the van. Then it writes the claim, gives the supplier a page to answer on, and keeps track until the credit note is there.
+I designed the protocol in two pages, then wrote a server and a client in about 1,000 lines of C without libraries. A second version in Python shares no code with the first, and the two talk to each other. All 42 tests pass, down to requests that arrive one byte at a time.
 
-- **It only accuses when the numbers prove it.** On 50 generated invoices it had never seen, blurred and tilted like bad phone photos, it read 430 of 433 lines right. No invoice that it accepted by itself had a mistake, and it asks about the rest.
-- **Every cent is claimed at most once**, even if a line is overpriced, short and added up wrong at the same time. Each test run checks this on 2,000 random lines.
-- **Photos stay on the server.** The reading is done by an open-source model and arithmetic, without an AI company.
+**[Turn a byte](https://navjeetsingh.vercel.app/#bhttp)**, or read **[the spec and the code](https://github.com/MadaraUchiha-tech/bhttp)**. C11, Python.
 
-Python, FastAPI, PostgreSQL, React and TypeScript. **[Try the live demo](https://useclawback.vercel.app)**, no account needed.
+### Quanta rewrites its own laws of physics
 
-## [Quanta](https://github.com/MadaraUchiha-tech/quanta): physics that evolves its own laws
+<a href="https://quanta-universe.vercel.app/play/"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="art/quanta-still.webp">
+<img src="art/quanta.webp" alt="Bend two laws of nature. Waves of colour roll over the screen, are torn by a hand and close again" width="100%">
+</picture></a>
 
-<a href="https://quanta-universe.vercel.app/play/"><img src="https://raw.githubusercontent.com/MadaraUchiha-tech/quanta/main/site/assets/quanta.gif" alt="Quanta running: spiral waves of colour with small glowing creatures moving through them" width="100%"></a>
+A universe on your graphics card. It scores its own thirteen constants of nature, keeps the best set it has found and mutates it. Meanwhile, creatures steered by small neural networks live in it, breed, and pass on what works. No libraries, no build step.
 
-The field is a complex Ginzburg–Landau equation, solved in a fragment shader on your graphics card:
+**[Enter the universe](https://quanta-universe.vercel.app/play/)**, or read **[its code](https://github.com/MadaraUchiha-tech/quanta)**. JavaScript, WebGL2.
 
-```math
-\partial_t \psi = r\psi + D(1 + i\alpha)\nabla^2_\tau \psi - (1 + i\beta)|\psi|^2\psi + \lambda G(\psi)
-```
+### Clawback gets back what suppliers overcharge
 
-- **The laws evolve.** Thirteen constants define the physics. Every 2,400 steps the simulation scores them and mutates the best set it has found.
-- **The creatures learn by breeding.** Each one is steered by its own neural network (12 inputs, 8 hidden, 5 outputs), and its young inherit mutated weights.
-- **Nothing to install.** Plain JavaScript and WebGL2, with no dependencies and no build step.
+<a href="https://useclawback.vercel.app"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="art/clawback-still.webp">
+<img src="art/clawback.webp" alt="Find the £16.15. On a photographed invoice, four overcharged lines are marked one after the other until they add up to £16.15" width="100%">
+</picture></a>
 
-**[Run it in your browser](https://quanta-universe.vercel.app/play/)**
+A restaurant photographs an invoice, and Clawback checks every line against the agreed prices, writes the claim and follows it until the credit note is there. On 50 blurred, tilted test invoices it read 430 of 433 lines correctly and asked about the rest. It never claims the same cent twice.
 
-## [bhttp](https://github.com/MadaraUchiha-tech/bhttp): HTTP as a binary protocol
+**[Open Clawback](https://useclawback.vercel.app)**, no account needed, or read **[its code](https://github.com/MadaraUchiha-tech/clawback)**. Python, FastAPI, PostgreSQL, React.
 
-I wrote a two-page spec, then a server and client for it in about 1,000 lines of C11 with no libraries. This is the start of a real request, byte for byte:
+### doublebook finds the bug that 21 tests missed
 
-```text
-00 35                                        length    53 bytes
-01                                           type      HEADERS
-01                                           flags     END (no body follows)
-00 00 00 01                                  request   1
-01 00 03 47 45 54                            field     :method = GET
-02 00 0b 2f 69 6e 64 65 78 2e 68 74 6d 6c    field     :path = /index.html
-```
+<a href="https://navjeetsingh.vercel.app/#careslot"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="art/careslot-still.webp">
+<img src="art/careslot.webp" alt="20 patients, 1 appointment. Without a queue, several patients are booked at once. With the queue, exactly one is" width="100%">
+</picture></a>
 
-To test the C, I wrote the protocol a second time in Python, sharing no code, and made the two talk to each other.
+My clinic app, CareSlot, passed all of its tests and still gave one doctor two patients at the same time. So I wrote doublebook, which makes requests arrive together in every order that matters. It found the bug on the fifth. **[The fix](https://github.com/MadaraUchiha-tech/devsecops-python/commit/ad24f79)** locks the doctor's row, and a test now sends 20 bookings to a real PostgreSQL at once.
 
-```console
-$ make test
-  ok    pipelined requests answered in order
-  ok    frame split into 1-octet TCP writes
-  ok    404 for traversal: /../, %2e%2e, symlink out of root
-  ok    400 for malformed request (value length overruns), then connection still works
-  ok    unknown frame types (0x02, 0x7f, 0xff; 0, 5, 65535 octets) are skipped
-  ...
-42/42 passed
-```
+Read **[doublebook](https://github.com/MadaraUchiha-tech/doublebook)** or **[CareSlot](https://github.com/MadaraUchiha-tech/devsecops-python)**. Python, PostgreSQL, Docker.
 
-## [CareSlot](https://github.com/MadaraUchiha-tech/devsecops-python): a clinic booking app and its whole path to production
+### Twokey makes AI agents ask first
 
-FastAPI, SQLAlchemy and PostgreSQL behind a React front end. It passed all 21 of its tests and still let two patients book the same doctor at the same time. [The fix](https://github.com/MadaraUchiha-tech/devsecops-python/commit/ad24f79) locks the doctor's row, and a test now sends 20 bookings at once and expects one to win.
+<a href="https://twokey-gateway.vercel.app"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="art/twokey-still.webp">
+<img src="art/twokey.webp" alt="It takes two. Two people press their keys, the drops flow together, and only then is £420 paid" width="100%">
+</picture></a>
 
-Each stage of its pipeline has to pass before the next one starts:
+An AI agent wants to pay £420 back to a customer. Twokey stands in between: rules decide what may run, what is refused, and what waits for one person or two. What they approve is exactly what gets sent.
 
-```text
-lint + API tests ────────┐
-frontend build ──────────┤
-Terraform + Helm checks ─┼─▶ build + scan images ─▶ test deploy ─▶ version in Git ─▶ Argo CD
-secret scan ─────────────┘
-```
+**[Open Twokey](https://twokey-gateway.vercel.app)**, or read **[its code](https://github.com/MadaraUchiha-tech/twokey)**. TypeScript, PostgreSQL, MCP.
 
-A fixable high or critical vulnerability in an image stops the release. [See a full run](https://github.com/MadaraUchiha-tech/devsecops-python/actions/runs/51780689162).
+### Bugs I found in other people's code
 
-## Two smaller tools
+- **[Django REST framework](https://github.com/encode/django-rest-framework/issues/10187)**: upload two photos under the same name in a nested form, and one vanished without an error. A maintainer confirmed it.
+- **[SQLAdmin](https://github.com/smithyhq/sqladmin/pull/1216)**: sorting a list crashed when two of its columns led to the same table. My fix is in review.
+- **[Strawberry GraphQL](https://github.com/strawberry-graphql/strawberry/issues/4924)**: its Base64 type skipped letters it didn't know and handed back the wrong bytes. Reported with a test.
 
-**[Twokey](https://github.com/MadaraUchiha-tech/twokey)** makes an AI agent ask before it does something risky, such as paying a refund. A person approves exactly what will be sent. [Live demo](https://twokey-gateway.vercel.app).
-
-**[doublebook](https://github.com/MadaraUchiha-tech/doublebook)** finds bugs that only show up when two people use an app at the same moment. It found the one in CareSlot on the 5th order of events it tried.
-
-## Open source
-
-**[SQLAdmin #1216](https://github.com/smithyhq/sqladmin/pull/1216)** (in review). Sorting or searching through two foreign keys to the same model returned a 500, because one table was joined twice under the same name. The second path now joins an alias.
-
-```diff
-- stmt = stmt.outerjoin(relationship_attr)
-+ stmt = stmt.outerjoin(getattr(model, part).of_type(target))
-```
-
-**[Django REST Framework #10184](https://github.com/encode/django-rest-framework/discussions/10184)** (reported). Repeated form values inside a nested list are dropped without an error. With file uploads, that means lost files.
-
-```python
-ManySerializer(data=QueryDict("items[0]tags=a&items[0]tags=b"))
-# expected  {'items': [{'tags': ['a', 'b']}]}
-# actual    {'items': [{'tags': ['b']}]}
-```
+The people in the Fumetti banner are from the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), coloured by me.
