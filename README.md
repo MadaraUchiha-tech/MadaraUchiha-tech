@@ -9,7 +9,7 @@ I trained a model, wrote a protocol and evolved a universe. All three are runnin
 
 I build whole products, from the database to the last button, mostly in Python, TypeScript and C. Every banner here was filmed from the real thing on my website, where you can play with it yourself.
 
-### Fumetti puts words beside faces
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="art/heading-fumetti-dark.webp"><img src="art/heading-fumetti-light.webp" alt="Fumetti puts words beside faces" width="100%"></picture></h3>
 
 <a href="https://navjeetsingh.vercel.app/#fumetti"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="art/fumetti-still.webp">
@@ -20,7 +20,7 @@ For somebody who can follow one voice, but not four at a dinner table. I trained
 
 **[Open Fumetti](https://usefumetti.vercel.app)** in Chrome on a strong laptop (the first start downloads 660 MB), or read **[its code](https://github.com/MadaraUchiha-tech/fumetti)**. Python, PyTorch, ONNX, TypeScript, React.
 
-### bhttp is HTTP in binary, from the spec up
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="art/heading-bhttp-dark.webp"><img src="art/heading-bhttp-light.webp" alt="bhttp is HTTP in binary, from the spec up" width="100%"></picture></h3>
 
 <a href="https://navjeetsingh.vercel.app/#bhttp"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="art/bhttp-still.webp">
@@ -31,7 +31,7 @@ I designed the protocol in two pages, then wrote a server and a client in about 
 
 **[Turn a byte](https://navjeetsingh.vercel.app/#bhttp)**, or read **[the spec and the code](https://github.com/MadaraUchiha-tech/bhttp)**. C11, Python.
 
-### Quanta rewrites its own laws of physics
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="art/heading-quanta-dark.webp"><img src="art/heading-quanta-light.webp" alt="Quanta rewrites its own laws of physics" width="100%"></picture></h3>
 
 <a href="https://quanta-universe.vercel.app/play/"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="art/quanta-still.webp">
@@ -42,7 +42,7 @@ A universe on your graphics card. It scores its own thirteen constants of nature
 
 **[Enter the universe](https://quanta-universe.vercel.app/play/)**, or read **[its code](https://github.com/MadaraUchiha-tech/quanta)**. JavaScript, WebGL2.
 
-### Clawback gets back what suppliers overcharge
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="art/heading-clawback-dark.webp"><img src="art/heading-clawback-light.webp" alt="Clawback gets back what suppliers overcharge" width="100%"></picture></h3>
 
 <a href="https://useclawback.vercel.app"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="art/clawback-still.webp">
@@ -53,7 +53,7 @@ A restaurant photographs an invoice, and Clawback checks every line against the 
 
 **[Open Clawback](https://useclawback.vercel.app)**, no account needed, or read **[its code](https://github.com/MadaraUchiha-tech/clawback)**. Python, FastAPI, PostgreSQL, React.
 
-### doublebook finds the bug that 21 tests missed
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="art/heading-doublebook-dark.webp"><img src="art/heading-doublebook-light.webp" alt="doublebook finds the bug that 21 tests missed" width="100%"></picture></h3>
 
 <a href="https://navjeetsingh.vercel.app/#careslot"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="art/careslot-still.webp">
@@ -64,7 +64,7 @@ My clinic app, CareSlot, passed all of its tests and still gave one doctor two p
 
 Read **[doublebook](https://github.com/MadaraUchiha-tech/doublebook)** or **[CareSlot](https://github.com/MadaraUchiha-tech/devsecops-python)**. Python, PostgreSQL, Docker.
 
-### Twokey makes AI agents ask first
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="art/heading-twokey-dark.webp"><img src="art/heading-twokey-light.webp" alt="Twokey makes AI agents ask first" width="100%"></picture></h3>
 
 <a href="https://twokey-gateway.vercel.app"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="art/twokey-still.webp">
@@ -75,7 +75,7 @@ An AI agent wants to pay £420 back to a customer. Twokey stands in between: rul
 
 **[Open Twokey](https://twokey-gateway.vercel.app)**, or read **[its code](https://github.com/MadaraUchiha-tech/twokey)**. TypeScript, PostgreSQL, MCP.
 
-### Bugs I found in other people's code
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="art/heading-bugs-dark.webp"><img src="art/heading-bugs-light.webp" alt="Bugs I found in other people's code" width="100%"></picture></h3>
 
 - **[Django REST framework](https://github.com/encode/django-rest-framework/issues/10187)**: upload two photos under the same name in a nested form, and one vanished without an error. A maintainer confirmed it.
 - **[SQLAdmin](https://github.com/smithyhq/sqladmin/pull/1216)**: sorting a list crashed when two of its columns led to the same table. My fix is in review.
